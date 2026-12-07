@@ -11,7 +11,7 @@
   SM.settings = {
     /**
      * Play link, keep in sync with watchUrl in src/components/ShowPast.vue
-     * @example https://www.1shows.bz/tv/66292-big-little-lies?season=2&episode=1&streaming=true
+     * @example https://www.vidy.st/tv/66292/2/1?color=3bd08c&autoplay=true&...
      */
     // playUrl: 'https://www.1shows.bz/tv/{tmdb}-{slug}?season={season}&episode={episode}&streaming=true',
     // playUrl: 'https://www.1flex.org/play?id={tmdb}&season={season}&episode={episode}&type=tv&token=23',

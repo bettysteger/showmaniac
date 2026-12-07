@@ -52,11 +52,12 @@ const parsedName = computed(() => {
 })
 
 /**
- * Generates 1shows streaming link. Requires the TMDB ID (show.tmdb), which the
- * shows store resolves from the IMDb/TVDB IDs of the TVmaze API. The slug is ignored by 1shows.
+ * Generates vidy.st streaming link (same as playUrl in samsung-tv/js/settings.js).
+ * Requires the TMDB ID (show.tmdb), which the shows store resolves from the
+ * IMDb/TVDB IDs of the TVmaze API.
  * @example
- *   https://www.1shows.bz/tv/66292-big-little-lies?season=2&episode=1&streaming=true
- * @return {String|undefined}      link to 1shows, undefined if no TMDB ID is known
+ *   https://www.vidy.st/tv/66292/2/1?color=3bd08c&autoplay=true&...
+ * @return {String|undefined}      link to vidy.st, undefined if no TMDB ID is known
  */
 const watchUrl = computed(() => {
   if (!show.value.tmdb) { return; }
@@ -68,11 +69,10 @@ const watchUrl = computed(() => {
   }
   if (!episodeNo) { return; }
 
-  let series = show.value.name.replace('&', 'and').replace(/[^ a-zA-Z0-9]/g, '').replace(/\s+/g, '-').toLowerCase();
   let season = parseInt(episodeNo.split('x')[0]);
   let episode = parseInt(episodeNo.split('x')[1]);
 
-  return `https://www.1shows.bz/tv/${show.value.tmdb}-${series}?season=${season}&episode=${episode}&streaming=true`
+  return `https://www.vidy.st/tv/${show.value.tmdb}/${season}/${episode}?color=3bd08c&autoplay=true&episodeSelector=false&nextEpisode=false&autoplayNextEpisode=false`
 })
 
 function nextEpisodeNo() {
